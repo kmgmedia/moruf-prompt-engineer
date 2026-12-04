@@ -21,7 +21,8 @@ const isBrowserOffline = (): boolean => {
 };
 
 const isLikelyNetworkIssue = (errorMessage: string): boolean => {
-  return /Failed to fetch|NetworkError|fetch failed|ECONNREFUSED|ENOTFOUND|EAI_AGAIN/i.test(
+  // "Load failed" is Safari/iOS wording; "aborted" comes from our request timeout.
+  return /Failed to fetch|Load failed|NetworkError|fetch failed|network connection was lost|aborted|ECONNREFUSED|ENOTFOUND|EAI_AGAIN/i.test(
     errorMessage,
   );
 };
