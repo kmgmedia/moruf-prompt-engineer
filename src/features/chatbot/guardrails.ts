@@ -112,6 +112,10 @@ export const BLOCKED_NON_PROJECT_QUESTIONS = [
 ] as const;
 
 // Main blocked response.
+// Shown when the AI request fails (e.g. a dropped mobile connection).
+export const AI_UNAVAILABLE_FALLBACK =
+  "Sorry, my connection dropped for a moment and I missed that. Could you send your message again?";
+
 export const PROJECT_SCOPE_FALLBACK =
   "I'm here to help with questions about my services, projects, case studies, experience, tech stack, pricing, and how I can help your business. What would you like to know?";
 

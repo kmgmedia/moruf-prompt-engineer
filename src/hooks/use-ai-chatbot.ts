@@ -402,7 +402,16 @@ Boundaries:
 
         const attemptErrors: string[] = [];
 
-        for (const endpoint of endpoints) {
+        // Try each endpoint twice: mobile connections and cold starts often
+        // fail once and succeed on the next attempt.
+        const attempts = endpoints.flatMap((endpoint) => [endpoint, endpoint]);
+
+        for (const [attemptIndex, endpoint] of attempts.entries()) {
+          if (attemptIndex > 0) {
+            await new Promise((resolve) => setTimeout(resolve, 800));
+          }
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 25000);
           try {
             const response = await fetch(endpoint, {
               method: "POST",
@@ -410,6 +419,7 @@ Boundaries:
                 "Content-Type": "application/json",
               },
               body: requestBody,
+              signal: controller.signal,
             });
 
             const contentType = response.headers.get("content-type") || "";
@@ -434,6 +444,10 @@ Boundaries:
                 ? endpointError.message
                 : "Unknown error";
             attemptErrors.push(`${endpoint} -> ${message}`);
+            // A 4xx means the request itself is bad; retrying won't help.
+            if (/^status 4\d\d/.test(message)) break;
+          } finally {
+            clearTimeout(timeoutId);
           }
         }
 

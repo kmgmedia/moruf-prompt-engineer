@@ -29,6 +29,7 @@ import {
   PROMPT_INJECTION_QUICK_REPLIES,
   PROMPT_INJECTION_REGEX,
   PROJECT_SCOPE_FALLBACK,
+  AI_UNAVAILABLE_FALLBACK,
   RECRUITER_QUICK_REPLIES,
   RECRUITER_SCOPE_FALLBACK,
   RECRUITER_TOPIC_REGEX,
@@ -1338,7 +1339,11 @@ export function useAIResponse(
       );
 
       if (isBlocked) {
-        const blockedResponse = getBlockedResponse(textToSend, normalizedInput);
+        // If the AI was tried and failed, don't pretend the question was off-topic.
+        const blockedResponse =
+          aiAttempted && !isPromptInjection
+            ? { text: AI_UNAVAILABLE_FALLBACK, quickReplies: [] as string[] }
+            : getBlockedResponse(textToSend, normalizedInput);
         // eslint-disable-next-line no-console
         console.log("[GUARDRAIL BLOCKED]", {
           textToSend,
@@ -1356,7 +1361,7 @@ export function useAIResponse(
             },
           ]);
           setQuickReplies(blockedResponse.quickReplies);
-          setShowQuickReplies(true);
+          setShowQuickReplies(blockedResponse.quickReplies.length > 0);
         });
         return;
       }
@@ -1408,7 +1413,11 @@ export function useAIResponse(
           : await getAIResponse(textToSend, conversationHistory);
         const botResponse: BotResponseResult = aiResponse
           ? { text: aiResponse }
-          : { text: PROJECT_SCOPE_FALLBACK };
+          : {
+              text: aiAttempted
+                ? AI_UNAVAILABLE_FALLBACK
+                : PROJECT_SCOPE_FALLBACK,
+            };
 
         setMessages(() => [
           ...updatedConversation,
