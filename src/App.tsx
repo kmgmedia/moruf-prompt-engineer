@@ -35,6 +35,7 @@ const CaseStudyEmotionalAI = lazy(() => import("./pages/CaseStudyEmotionalAI"));
 const CaseStudyPropertyIntelligence = lazy(
   () => import("./pages/CaseStudyPropertyIntelligence"),
 );
+const CaseStudyEkoya = lazy(() => import("./pages/CaseStudyEkoya"));
 const CaseStudyGatePassSystem = lazy(
   () => import("./pages/CaseStudyGatePassSystem"),
 );
@@ -119,6 +120,10 @@ const router = createBrowserRouter(
         {
           path: "/case-study/property-intelligence-assistant",
           element: withSuspense(<CaseStudyPropertyIntelligence />),
+        },
+        {
+          path: "/case-study/ekoya",
+          element: withSuspense(<CaseStudyEkoya />),
         },
         {
           path: "/case-study/gatepass-system",

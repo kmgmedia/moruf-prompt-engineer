@@ -16,11 +16,39 @@ import {
   ScanLine,
   Globe2,
   Bot,
+  Scissors,
 } from "lucide-react";
 
 const PROJECTS_PER_PAGE = 6;
 
 const projects = [
+  // ── FLAGSHIP: My own live SaaS product ──
+  {
+    icon: Scissors,
+    image: "/projects/ekoya/home.png",
+    title: "Ekoya: Salon Booking SaaS",
+    client: "My Own Live Product · Nigerian Salons & Barbers",
+    goal: "Replace booking by phone calls and WhatsApp with one link where customers book a service, stylist and genuinely free time, while the salon runs its whole day from one calendar.",
+    strategy: [
+      "One booking link per salon and per stylist, with double-booking protection enforced in the database",
+      "Online bookings and walk-ins on one calendar",
+      "Paystack deposits paid straight into each salon's account",
+      "Automatic email reminders, phone alerts and salon reports",
+    ],
+    outcome:
+      "Live at ekoya.com.ng as a complete SaaS: ₦3,500/month subscriptions, deposits, reminders, reports and an admin console, built after interviewing real salon owners.",
+    tools: [
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "Edge Functions",
+      "Paystack",
+      "Tailwind CSS",
+      "PWA",
+    ],
+    link: "https://www.ekoya.com.ng/",
+    caseStudy: "/case-study/ekoya",
+  },
   // ── TIER 1: AI Automation & Pipeline Systems ──
   {
     icon: Building2,

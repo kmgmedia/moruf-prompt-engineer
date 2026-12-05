@@ -15,6 +15,7 @@ export const CHATBOT_ALLOWED_PATHS = [
   "/case-study/ai-job-intelligence",
   "/case-study/qa-knowledge-base-assistant",
   "/case-study/connected-systems-integration",
+  "/case-study/ekoya",
 ] as const;
 
 const CHATBOT_ALLOWED_PATH_SET = new Set<string>(CHATBOT_ALLOWED_PATHS);

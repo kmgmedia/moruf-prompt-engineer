@@ -202,7 +202,17 @@ SidonPay (Fintech App), UI/UX & Product Designer
 - Partnered with backend engineers to incorporate real-time user feedback, improving app satisfaction scores by 20%.
 - Established a scalable design system that enhanced consistency and accelerated front-end development cycles by 35%.
 
-Portfolio Projects (12 Total):
+Portfolio Projects (13 Total):
+
+FLAGSHIP: Ekoya, My Own Live SaaS Product (ekoya.com.ng)
+   What it is: An online booking and salon management SaaS for Nigerian salons, barbers, braiders and nail techs. I designed, built and run it myself, after first interviewing salon owners with 4, 8 and 15 stylists.
+   Problem: Salons take bookings by phone calls and WhatsApp while working, get double bookings, lose money to no-shows, and track walk-ins separately.
+   Features: One shareable booking link per salon and per stylist (no customer app); customers pick a service, options, stylist and only genuinely free times; online bookings and walk-ins on one calendar with double-booking protection enforced in the database; per-stylist prices, hours and time off; optional Paystack deposits (₦500 to ₦5,000) paid straight into the salon's own account, with 15-minute booking holds and refund rules; home service with areas, travel fees and travel time; email confirmations, reminders the day before and 3 hours before, and phone (Web Push) alerts; customers move or cancel online; "Running late" notices; reports for revenue, no-show rate, revenue per stylist and regulars; staff roles; installable app (PWA).
+   Business side: ₦3,500 a month, first payment covers two months, no booking commission; card, bank transfer or USSD via Paystack; admin console with two-step sign-in, support mode and a marketer referral programme.
+   Tech: React 19, TypeScript, Vite, Tailwind CSS v4, Supabase (Postgres, Auth, row-level security, Edge Functions), Paystack, Cloudflare Turnstile, Web Push, Sentry, Vercel. 31 database migrations.
+   Live product: https://www.ekoya.com.ng (public demo salon at https://www.ekoya.com.ng/demo)
+   Case Study: /case-study/ekoya
+   When visitors ask about salon, barber, booking, scheduling, appointment, SaaS or Nigerian-market projects, mention Ekoya first.
 
 1. AI Teaching Assistant System, Sandton Preparatory School
    Goal: Help teachers generate lesson notes, student reports, and parent communication efficiently.
